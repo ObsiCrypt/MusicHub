@@ -2,7 +2,18 @@
 
 **A cross-platform music application for Android and Windows.**
 
-MusicHub brings music playback and personal library management together across mobile and desktop. This repository documents the Android and Windows editions as parts of one product.
+## About
+
+MusicHub is a cross-platform music player and personal music-library project. It brings together mobile and desktop editions with a shared product identity and platform-specific implementations. The project focuses on music playback, local library organization, playlists, favorites, downloads, and clear control over metadata and file operations.
+
+The Android edition is the existing mobile application. The Windows edition is being designed as a native desktop application.
+
+## Languages
+
+| Platform | Programming languages |
+|---|---|
+| Android | Java, Kotlin |
+| Windows | Rust |
 
 ## Editions
 
