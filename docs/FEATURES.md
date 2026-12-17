@@ -1,252 +1,224 @@
-# MusicHub Feature Specification
+# MusicHub Windows — Feature Specification
 
-This is the product feature inventory. It records intended behavior, not proof that a feature has already been implemented. Unless explicitly marked otherwise, the detailed requirements below describe the planned Windows edition.
+This document defines the planned Windows edition. It is a product specification, not a claim that the features are already implemented.
 
-## 1. Editions and status
+## 1. Platform and product shell
 
-| Edition | Stack | Target | Status |
-|---|---|---|---|
-| Android | Java and Kotlin | Android 13 and earlier | Existing edition; detailed feature verification pending |
-| Windows | Rust | Windows 10 and Windows 11 | Planned; implementation has not started |
+- Native Windows desktop application written primarily in Rust.
+- Target Windows 10 and Windows 11.
+- Six main areas: Home, Library, Downloads, Search, Settings, and Player.
+- Hybrid collapsible sidebar, advanced top bar, in-app notification center, and customizable user profile area.
+- Single-instance application behavior.
+- Responsive desktop layouts and standard Windows DPI support.
+- English-only initial interface; resource-based localization architecture for future languages, including Arabic RTL.
+- Dark and Light themes, configurable accent color, and custom color picker.
+- Premium artwork-led visual style, dark overlays, blur/glass-like panels, balanced contrast, and restrained animations.
+- Skeleton loading, branded loading presentation, contextual empty states, comprehensive tooltips, contextual menus, and interactive help.
 
 ## 2. Home and discovery
 
-- Home dashboard with **Trending Now**, **Pop Hits**, and genre sections.
-- Target approximately 10–20 currently relevant tracks per genre section where catalog data permits.
-- Trending content should refresh dynamically, with caching to avoid unnecessary requests.
-- First launch asks for preferred countries and genres, including priority and exclusion choices.
-- Store discovery preferences in the local database and allow editing in Settings.
-- Core home sections remain available; users can customize the order/visibility of additional sections.
-- Adaptive layouts for window size and DPI.
-- Dedicated artist and album pages, plus a compact side preview.
-- Display only metadata supplied by a source or verified locally; never fabricate missing values.
-- Clear loading skeletons, contextual empty states, and source-unavailable states.
+- Home sections: Trending Now, Pop Hits, and genre-based sections.
+- Aim for approximately 10–20 relevant tracks per genre when source catalogs provide enough results.
+- Trending content refreshes dynamically with caching.
+- First-run onboarding asks for preferred countries and genres, including priority and exclusions.
+- Save onboarding choices in the local database; allow editing later in Settings.
+- Core sections remain available; additional sections can be customized.
+- Dedicated artist and album pages plus a compact side preview.
+- Adaptive layouts based on window size.
+- Display only metadata supplied by a source or verified locally; never invent missing values.
 
-## 3. Navigation and application shell
+## 3. Library and scanning
 
-- Six core areas: Home, Library, Downloads, Search, Settings, and Player.
-- Hybrid collapsible sidebar: persistent primary navigation with compact/collapsed behavior.
-- Advanced top bar, in-app notification center, and customizable user profile area.
-- Contextual menus throughout the application.
-- Responsive desktop layout and standard Windows DPI handling.
-- Single-instance behavior.
-- Branded loading state and interactive help.
-- Tooltips for controls, with contextual explanations for advanced settings.
-
-## 4. Library and file discovery
-
-- Scan known Windows Music folders and user-added folders.
+- Scan known Windows Music folders and user-added paths.
 - Music-centric views: Artists, Albums, Genres, and Tracks.
-- Keep folder browsing as a separate view; do not force folder hierarchy into the music collection model.
-- Background monitoring while MusicHub is running, plus manual rescan.
-- Detect new, moved, and deleted files and update the index without deleting originals.
-- Exclusion paths and configurable scan scope.
-- Duplicate detection based on metadata; same recording at different quality remains as separate physical files while it may be grouped logically.
-- Support a broad practical range of audio extensions and identify unsupported/protected files as unavailable rather than silently changing them.
-- Library browsing, filtering, sorting, and search.
-- Import wizard previews candidate files and metadata, supports filters/exclusions, duplicate review, and explicit confirmation.
-- Import organization is virtual by default; scanning/importing must not automatically move or rename physical files.
+- Separate physical folder browser; do not force folder hierarchy into the music collection model.
+- Background monitoring while MusicHub is running and manual rescan.
+- Detect added, moved, and deleted files and update the index without deleting originals.
+- Configurable scan scope and excluded paths.
+- Metadata-based duplicate detection.
+- Different-quality copies remain separate physical files, though they may be grouped as the same recording.
+- Support a broad practical range of audio extensions according to available decoders.
+- Unsupported, protected, malformed, or unavailable files are clearly identified; never silently transform them.
+- Library browsing, sorting, filtering, and search.
+- Import wizard previews files and metadata, supports filters and exclusions, reviews duplicates, and requires confirmation.
+- Import organization is virtual by default; do not automatically move or rename physical files.
 
-## 5. Playback and player
+## 4. Player and playback
 
 - Local playback and supported online streaming.
-- Fixed Spotify-style mini-player at the bottom of the main window.
-- Expanded player: artwork on the left; synchronized Lyrics/Queue panel on the right.
-- Playback controls: play/pause, previous/next, seek, shuffle, repeat, and queue access.
-- Queue persists while navigating between pages.
-- Hybrid context-aware queue: album/playlist context is preserved; temporary additions can be added without destroying the current context.
-- **Play Next** inserts immediately after the current item; **Add to Queue** appends to the end.
+- Fixed mini-player at the bottom of the main window.
+- Expanded player: artwork on the left, synchronized Lyrics/Queue panel on the right.
+- Play/Pause, Previous/Next, seek, shuffle, repeat, and queue controls.
+- Hybrid context-aware queue: preserve album/playlist context while allowing temporary additions.
+- Play Next inserts immediately after the current track; Add to Queue appends to the end.
 - Drag-and-drop queue reordering and item removal.
-- Queue context and ordering should survive normal navigation.
+- Queue and context persist during navigation.
 - Synchronized line highlighting for lyrics; no word-by-word karaoke requirement.
 - Playback speed from 0.25x to 3x with pitch preservation where supported.
 - Advanced equalizer and audio effects where technically feasible.
 - No automatic loudness normalization.
-- Use the Windows default audio output device only; do not add an in-app output-device selector.
+- Use the Windows default audio output device only; no in-app output-device selector.
 - Stop playback on output-device disconnect and show a clear error if no output device is available.
-- Basic waveform/spectrum visualization and an animated blurred artwork background, with restrained animation.
+- Basic waveform/spectrum visualization and animated blurred artwork background.
 - No sleep timer.
 - No playback notification/toast spam.
 
-## 6. Online playback and source policy
+## 5. Online discovery and playback
 
-- Source adapters are built in; no user plugin marketplace or arbitrary user-source toggles.
-- Source selection supports two modes:
-  - **Manual:** group available sources and let the user choose. If a source fails, show the failure and let the user switch; do not silently retry or switch.
-  - **Automatic:** score sources and select/fallback automatically.
-- Source scoring considers match accuracy, quality, reliability, and startup speed.
-- Stream directly where a source exposes a supported and permitted streaming capability.
-- Do not make online playback depend on YouTube search results only.
-- Search results for music discovery should not be limited to YouTube.
-- Clearly distinguish local, online-only, cached, and unavailable items.
-- No mandatory paid developer account or provider API key for the core local player/library. Any optional provider credential must be clearly explained and must not be represented as universally required.
-- Provider availability and terms can change; adapters must report capability and failure state honestly.
+- Search local and online music; online results must not be YouTube-only.
+- Built-in source adapters; no arbitrary user-source plugin marketplace or source toggles.
+- Two source-selection modes:
+  - **Manual:** group candidates and let the user choose. On failure, show the error and let the user switch manually; no silent retry or source switching.
+  - **Automatic:** score candidates and select/fallback automatically.
+- Scoring considers match accuracy, quality, reliability, and startup speed.
+- Stream directly where the source exposes a supported streaming capability.
+- Clearly distinguish local, online-only, cached, and unavailable tracks.
+- Core local playback/library must not require a paid developer account or provider API key.
+- Any optional provider credential must be clearly explained and not presented as universally mandatory.
+- Provider capabilities and availability must be reported honestly.
 
-## 7. Music downloads
+## 6. Music downloads
 
-- Dedicated Downloads page and full download manager.
+- Dedicated Downloads page and complete download manager.
 - Accept supported music URLs and track-identification inputs, including Spotify track links.
-- A Spotify link is an identification/discovery input; Spotify is not assumed to provide the downloadable audio file.
-- Search multiple built-in source adapters for matching recordings and show candidate sources.
-- Matching should consider title, artist, album, duration, and other available identifiers.
-- Manual and Automatic source modes follow the policy above.
-- Allow audio format and quality selection based on actual source capability.
-- Support the broad practical audio format set exposed by available codecs and source adapters.
-- Quality options must reflect the actual source file; never upconvert or label lossy media as lossless.
+- Spotify links are used to identify a track and discover matching recordings; do not assume Spotify supplies a downloadable audio file.
+- Search multiple built-in source adapters and show matching candidate sources.
+- Match using available title, artist, album, duration, and identifiers.
+- Manual and Automatic source modes follow the policies above.
+- Select audio format and quality according to actual source capability.
+- Support practical audio extensions exposed by available decoders and source adapters.
+- Never upconvert or label lossy audio as lossless; show actual available quality.
 - Separate streaming quality from download quality.
 - Optional lyrics/LRC retrieval and selection.
-- Retrieve artwork and available metadata; show proposals for approval before embedding.
-- Correct, configurable filename/title handling.
+- Retrieve available artwork and metadata; show proposals for approval before embedding.
+- Correct and configurable filename/title handling.
 - Sequential download queue.
 - Pause, resume, cancel, remove, manual retry, reorder, and history.
 - Show progress, speed, transferred size, total size when known, and ETA when meaningful.
-- Resume after restart when the source/transfer protocol supports it; report when it does not.
-- On successful download, automatically import the file into the MusicHub Downloads library.
-- File-name collision policy: **Ask Every Time**, with Replace, Rename, and Skip choices.
-- Failed tasks remain visible with actionable error information.
-- Default destination: the user's Downloads directory under a MusicHub subfolder; destination is configurable.
-- Cache remains separate from original music files and downloaded user-owned files.
-- Only download from sources and content for which access and downloading are permitted; do not bypass DRM, authentication, paywalls, or access controls.
+- Resume after restart only where the source/transfer protocol supports it.
+- Automatically import successful downloads into the MusicHub Downloads library.
+- Filename collision policy: Ask Every Time, with Replace, Rename, and Skip.
+- Keep failed tasks visible with actionable error information.
+- Default destination: a MusicHub folder under the user's Downloads directory; configurable.
+- Cache is separate from original music and downloaded files.
+- Use only sources and content that are accessible and permitted; do not bypass DRM, authentication, paywalls, or access controls.
 
-## 8. Metadata and artwork
+## 7. Metadata and artwork
 
-- Edit embedded metadata where the file format and file permissions support it.
-- Support common tag fields and artwork where the underlying format permits.
-- Never fabricate values or silently write incomplete metadata.
-- Unsupported, protected, or locked files must be clearly reported.
-- Online metadata/artwork matches are proposals and require user approval before embedding.
+- Edit embedded metadata where file format and permissions support it.
+- Support common tag fields and embedded artwork where supported.
+- Never fabricate metadata or silently write incomplete values.
+- Unsupported, protected, locked, or read-only files are clearly reported.
+- Online metadata/artwork matches are proposals requiring user approval before embedding.
 - Manual artist/album merge tools.
 - Batch metadata editing with preview and confirmation.
 - Rename templates based on available metadata.
-- Preserve original files if a write operation fails; use safe temporary-write/replace patterns where feasible.
+- Preserve originals if a write fails; use safe temporary-write/replace patterns where feasible.
 
-## 9. Lyrics
+## 8. Lyrics
 
 - Import local LRC files.
-- Retrieve available lyric/LRC versions where supported by configured sources.
+- Retrieve available lyric/LRC versions where supported.
 - Present multiple versions/sources and let the user choose.
 - Full lyrics management and local offline access.
-- Manual timing offset while preserving original LRC timestamps.
+- Manual timing offset while preserving original timestamps.
 - Synchronized line highlighting in the player.
-- Clearly distinguish timed lyrics, plain text lyrics, and unavailable lyrics.
+- Distinguish timed lyrics, plain text lyrics, and unavailable lyrics.
 
-## 10. Playlists, favorites, and collections
+## 9. Playlists, favorites, and collections
 
 - Create, rename, and delete playlists.
 - Add/remove tracks; drag-and-drop ordering.
 - Sort and search playlist contents.
-- Custom playlist artwork/cover.
-- No smart playlists and no playlist folders in the initial scope.
+- Custom playlist cover/artwork.
+- No smart playlists or playlist folders in the initial scope.
 - Favorite tracks, albums, artists, and playlists.
 - Custom collections.
-- Convert a collection/favorites grouping into a playlist.
+- Convert favorite groupings or collections into playlists.
 
-## 11. Search
+## 10. Search
 
 - Search local library and online music.
-- Online results must not be YouTube-only.
 - Advanced filters, suggestions, and search history.
-- Clear distinction between local matches, catalog matches, and downloadable candidates.
-- Search should not claim availability until the selected source confirms it.
+- Distinguish local matches, catalog results, and downloadable candidates.
+- Do not claim a track is available until the selected source confirms it.
 
-## 12. Settings and personalization
+## 11. File management
 
-- Dark and Light themes.
-- Configurable accent color and custom color picker.
-- English-only initial UI.
-- Resource-based localization architecture for future languages, including Arabic RTL.
-- Onboarding country/genre preferences editable later.
-- Configurable scan paths/exclusions, download location, cache limits, and backup settings.
-- Background/tray behavior and startup preferences.
-- Manual/Automatic online source mode.
-- Privacy dashboard and permissions page.
-- Advanced data-management controls.
-
-## 13. Windows integration and lifecycle
-
-- X button hides to system tray by default; playback continues.
-- Setting to choose close behavior (exit or minimize to tray).
-- Tray menu with core playback and application actions.
-- Exit explicitly stops playback.
-- Hybrid startup: optional Start with Windows; user chooses Main Window or System Tray. No advanced startup-delay feature.
-- Support keyboard shortcuts and hardware media keys, including supported Fn media-key combinations while the app is in the background.
-- Windows media controls: Play/Pause, Previous, Next.
-- Optional file associations.
-- Explorer integration: Open with MusicHub, Add to Library, and Play.
-- Drag-and-drop files into semantically appropriate areas; dropping tracks into the player/queue should not unexpectedly perform file-management operations.
-- Dropping multiple files offers Play Now, Add to Queue, or Import.
-- Explorer drag-and-drop into the app can play directly.
-- Basic crash recovery and local diagnostic logs.
-
-## 14. File management and safety
-
-- Rename, delete, move, copy, batch operations, folder creation, tag/artwork editing, and rename templates.
-- Important-action confirmations for Delete, Replace, Move, and Bulk operations.
-- Delete to Windows Recycle Bin by default; permanent deletion only through an explicit confirmed choice.
+- Rename, delete, move, copy, batch operations, folder creation, tags/artwork editing, and metadata-based rename templates.
+- Confirmation for important actions: Delete, Replace, Move, and Bulk operations.
+- Delete to Windows Recycle Bin by default; permanent deletion requires explicit confirmation.
 - If a file is locked/in use, block the operation and ask the user to close the application using it.
-- Do not silently overwrite or modify unsupported/protected files.
+- No silent overwrite or modification of unsupported/protected files.
 - Advanced undo/redo where safe and technically possible.
 - Contextual menus with search where useful.
-- File-operation progress and per-file errors.
+- Show operation progress and per-file errors.
 
-## 15. Cache, offline use, and storage
+## 12. Cache and offline behavior
 
 - Local library, local playback, playlists, favorites, and completed downloads work offline.
-- Cache online content for offline access where the source and content rights permit it.
-- Mark online-only content clearly.
+- Cache online content for offline access where supported and permitted.
+- Clearly mark online-only content.
 - Smart cache management with configurable maximum size and retention.
 - Pinned offline content is protected from automatic eviction.
 - Manual cache clearing.
-- Cache is separate from originals and downloaded files.
-- Storage overview and low-storage warnings.
-- Manual database maintenance, basic optimization, and temporary-file cleanup.
+- Cache remains separate from original files and downloads.
+- Storage overview, low-storage warnings, manual database maintenance, basic optimization, and temporary-file cleanup.
 
-## 16. Backup, privacy, and diagnostics
+## 13. Windows integration and lifecycle
+
+- X hides to system tray by default while playback continues.
+- Setting to choose close-to-exit or close-to-tray behavior.
+- Tray menu with core playback and application actions.
+- Explicit Exit stops playback.
+- Hybrid startup: optional Start with Windows; user chooses Main Window or System Tray. No advanced startup-delay feature.
+- Keyboard shortcuts and supported hardware Fn media keys work while the app is in the background.
+- Windows media controls: Play/Pause, Previous, Next.
+- Optional file associations.
+- Explorer integration: Open with MusicHub, Add to Library, and Play.
+- Contextual drag-and-drop throughout the application.
+- Dropped tracks in player/queue areas must not trigger unintended file operations.
+- Multiple opened/dropped files offer Play Now, Add to Queue, or Import.
+- Explorer drag-and-drop can play files directly.
+- Basic crash recovery and local diagnostic logs.
+
+## 14. Backup, privacy, and diagnostics
 
 - Backup/export packages include MusicHub data and settings; original music files are excluded by default.
 - Daily, weekly, or monthly backup schedule.
 - Configurable retention and storage location.
-- No backup encryption requirement in the initial scope.
+- No encryption requirement in the initial backup scope.
 - Restore workflow with preview and confirmation.
 - No telemetry by default.
-- Local logs and a privacy dashboard.
-- Permissions page showing relevant access.
-- Basic crash recovery and diagnostic information without exposing secrets.
+- Local logs, privacy dashboard, and permissions page.
+- Basic crash recovery and diagnostics without exposing secrets.
 
-## 17. Installation, updates, and uninstall
+## 15. Settings
 
-- Windows installer in .exe or .msi form; final packaging choice remains an implementation decision.
-- Installation wizard supports current-user or all-users installation.
+- Dark/Light theme and accent customization.
+- Country/genre preferences.
+- Library scan paths and exclusions.
+- Download location and source mode.
+- Streaming/download quality settings.
+- Cache limits and retention.
+- Startup and tray behavior.
+- Backup schedule, retention, and destination.
+- Privacy, permissions, and data-management controls.
+- English initial language with localization-ready resources.
+
+## 16. Installation, updates, and uninstall
+
+- Windows installer as .exe or .msi; final choice is an implementation decision.
+- Wizard supports current-user or all-users installation.
 - In-app GitHub update checker.
-- Updates are manual: user chooses Download and Install; no silent updates.
-- Preserve MusicHub data during updates.
+- Manual Download and Install; no silent updates.
+- Preserve user data during updates.
 - Uninstall offers keep/delete application data.
 - Never delete original music files during uninstall.
 
-## 18. Loading, help, and reliability
+## 17. Reliability and acceptance
 
-- Skeleton loading states.
-- Contextual empty states and actionable error messages.
-- Comprehensive tooltips.
-- Interactive help.
-- Branded loading presentation.
-- Restrained, purposeful animations.
-- Basic crash recovery.
-- Clear progress and per-file failure reporting.
+- Skeleton loading, contextual empty states, comprehensive tooltips, interactive help, and branded loading.
+- Basic crash recovery, local logs, clear errors, progress, and per-file failure reporting.
 - No false success states.
-
-## 19. Explicit exclusions and boundaries
-
-- Video downloading and subtitle workflows are not MusicHub features; they belong to a separate future application.
-- No sleep timer in the initial Windows scope.
-- No smart playlists or playlist folders in the initial scope.
-- No arbitrary user-defined online-source plugins.
-- No in-app audio-output device selector.
-- No silent source switching in Manual mode.
-- No telemetry by default.
-- No silent file deletion, metadata modification, or overwrite.
-- No DRM, paywall, authentication, or access-control circumvention.
-
-## 20. Acceptance principle
-
-A feature is complete only when it is implemented, tested, and its supported/unsupported cases are documented. A UI placeholder, mock result, or unverified provider response does not count as a working feature.
+- A feature is complete only when implemented, tested, and its supported/unsupported cases are documented. A mock UI or placeholder does not count.
