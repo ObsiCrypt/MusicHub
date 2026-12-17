@@ -2,24 +2,27 @@
 
 ## Overview
 
-The Android edition is the existing mobile version of MusicHub. It is documented in this repository as one edition of the broader MusicHub product.
+The Android edition is the existing mobile version of MusicHub.
+
+## Technology and Compatibility
+
+- **Programming languages:** Java and Kotlin
+- **Target compatibility:** Android 13 and earlier
 
 ## Role in the Product
 
 The Android edition provides the mobile product reference for:
 
-- Existing MusicHub identity and user experience.
+- MusicHub identity and user experience.
 - Mobile-first navigation and interaction patterns.
-- Music playback and library workflows already present in the Android application.
+- Music playback and library workflows.
 
 ## Documentation Status
 
-This repository has been created to bring the Android and planned Windows editions under one project identity.
+Detailed technical information—such as the Android package name, minimum supported API level, build configuration, screenshots, and a complete verified feature list—can be added after reviewing the Android source project and its current build.
 
-Detailed technical information—such as the Android package name, supported Android versions, technology stack, screenshots, and confirmed feature list—should be added after reviewing the Android source project and its current build.
-
-No unsupported implementation details or feature claims are made here.
+The stated compatibility target does not by itself establish that every Android release or device configuration has been tested.
 
 ## Related Edition
 
-See [MusicHub for Windows](WINDOWS_VERSION.md) for the planned desktop edition.
+See [MusicHub for Windows](WINDOWS_VERSION.md) for the Windows desktop edition.
