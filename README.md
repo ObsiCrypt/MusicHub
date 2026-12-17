@@ -1,22 +1,24 @@
 # MusicHub
 
-**A cross-platform music application concept spanning Android and Windows.**
+**A cross-platform music application for Android and Windows.**
 
-MusicHub brings music playback and personal library management together across mobile and desktop. This repository documents the existing Android version and the planned Windows edition as parts of one product.
-
-> **Project status:** Android version documentation and Windows product planning. The Windows edition is in the planning and design phase; this repository does not claim that it has been implemented or released.
+MusicHub brings music playback and personal library management together across mobile and desktop. This repository documents the Android and Windows editions as parts of one product.
 
 ## Editions
 
 ### MusicHub for Android
 
-The Android edition is the existing mobile version and an important reference for the product's identity, user experience, and feature direction.
+- **Technology:** Java and Kotlin
+- **Target compatibility:** Android 13 and earlier
+- **Status:** Existing Android edition
 
 See [Android Version](docs/ANDROID_VERSION.md).
 
 ### MusicHub for Windows
 
-The Windows edition is a planned desktop adaptation. Its direction includes local music-library management, online playback, downloads, playlists, embedded metadata editing, and background media controls.
+- **Technology:** Rust
+- **Target compatibility:** Windows 10 and Windows 11
+- **Status:** Planning and UX/product design; implementation has not started
 
 See [Windows Version](docs/WINDOWS_VERSION.md).
 
@@ -50,10 +52,14 @@ Feature availability may differ between Android and Windows. See [Feature Matrix
 
 ## Development Status
 
-| Edition | Status |
-|---|---|
-| Android | Existing version; documentation is being consolidated here |
-| Windows | Planning and UX/product design; implementation not started |
+| Edition | Technology | Target OS | Status |
+|---|---|---|---|
+| Android | Java and Kotlin | Android 13 and earlier | Existing edition |
+| Windows | Rust | Windows 10 and 11 | Planning and UX/product design; implementation not started |
+
+## License
+
+MusicHub is licensed under the [MIT License](LICENSE).
 
 ## Repository
 
