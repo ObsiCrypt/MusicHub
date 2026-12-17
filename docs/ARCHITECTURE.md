@@ -2,12 +2,12 @@
 
 ## Product Structure
 
-MusicHub is treated as one product with platform-specific editions:
+MusicHub is one product with platform-specific editions:
 
-- **Android:** Existing mobile application.
-- **Windows:** Planned desktop application.
+- **Android:** Existing mobile application, implemented using Java and Kotlin, targeting Android 13 and earlier.
+- **Windows:** Planned desktop application, to be implemented in Rust for Windows 10 and Windows 11.
 
-The editions may share product concepts and design language while using platform-appropriate implementation choices.
+The editions share product concepts and design language while using platform-appropriate implementation choices. The codebases and platform integrations are independent unless a shared component is deliberately designed later.
 
 ## Architectural Principles
 
@@ -19,6 +19,6 @@ The editions may share product concepts and design language while using platform
 
 ## Decisions Still Open
 
-The Windows technology stack, internal module boundaries, persistence strategy, audio engine, and any synchronization model between editions have not yet been finalized.
+The Windows module boundaries, persistence strategy, audio engine, packaging approach, and any synchronization model between editions have not yet been finalized.
 
 These decisions should be recorded before implementation rather than assumed in advance.
