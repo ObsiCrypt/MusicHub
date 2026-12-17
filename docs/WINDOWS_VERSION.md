@@ -2,9 +2,16 @@
 
 ## Overview
 
-MusicHub for Windows is a planned desktop edition designed to extend the MusicHub experience to Windows PCs.
+MusicHub for Windows is the planned desktop edition designed to extend the MusicHub experience to Windows PCs.
 
 **Status: Planning / UX and product design. Implementation has not started.**
+
+## Technology and Compatibility
+
+- **Programming language:** Rust
+- **Target operating systems:** Windows 10 and Windows 11
+
+The implementation should be designed and tested against the supported Windows versions before a release is declared compatible.
 
 ## Product Goals
 
@@ -61,4 +68,4 @@ MusicHub for Windows is a planned desktop edition designed to extend the MusicHu
 
 ## Implementation Notes
 
-The technology stack and detailed architecture are intentionally not fixed in this planning document. They should be selected and documented before implementation begins.
+Rust is the selected implementation language for the Windows edition. Detailed module boundaries, persistence strategy, audio engine, and any synchronization model between editions remain to be designed and documented before implementation.
