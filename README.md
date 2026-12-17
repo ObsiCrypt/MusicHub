@@ -2,81 +2,80 @@
 
 **A cross-platform music application for Android and Windows.**
 
-## About
-
-MusicHub is a cross-platform music player and personal music-library project. It brings together mobile and desktop editions with a shared product identity and platform-specific implementations. The project focuses on music playback, local library organization, playlists, favorites, downloads, and clear control over metadata and file operations.
-
-The Android edition is the existing mobile application. The Windows edition is being designed as a native desktop application.
-
-## Languages
-
-| Platform | Programming languages |
-|---|---|
-| Android | Java, Kotlin |
-| Windows | Rust |
+MusicHub brings together a mobile Android edition and a native Windows desktop edition under one product identity. The Windows edition is planned as a Rust application for Windows 10 and Windows 11. This repository is the product documentation and planning source of truth; planned features are not claims of completed implementation.
 
 ## Editions
 
-### MusicHub for Android
+| Edition | Implementation | Target platform | Status |
+|---|---|---|---|
+| Android | Java and Kotlin | Android 13 and earlier | Existing edition |
+| Windows | Rust | Windows 10 and Windows 11 | Product definition and architecture phase |
 
-- **Technology:** Java and Kotlin
-- **Target compatibility:** Android 13 and earlier
-- **Status:** Existing Android edition
+- [Android edition](docs/ANDROID_VERSION.md)
+- [Windows edition](docs/WINDOWS_VERSION.md)
 
-See [Android Version](docs/ANDROID_VERSION.md).
+## Product vision
 
-### MusicHub for Windows
+Build a complete, responsive, resource-conscious music environment that combines local music management, online discovery and playback, multi-source music downloads, metadata and lyrics management, playlists, and reliable Windows desktop integration.
 
-- **Technology:** Rust
-- **Target compatibility:** Windows 10 and Windows 11
-- **Status:** Planning and UX/product design; implementation has not started
+MusicHub should remain useful offline for a user's local collection. Online services are modular and must not make local playback dependent on an account, a paid developer subscription, or a single provider.
 
-See [Windows Version](docs/WINDOWS_VERSION.md).
+## Windows feature scope
 
-## Product Direction
+- Home dashboard with dynamic trending and genre-based discovery.
+- First-run country and genre preferences, stored locally and editable later.
+- Local library scanning, indexing, artist/album/genre/track views, and separate folder browsing.
+- Local and online search, with filters, suggestions, and search history.
+- Local playback, supported online streaming, queue management, lyrics, and an expanded player.
+- Multi-source music discovery and downloading, including Spotify track-link identification followed by matching against supported download sources. Spotify links identify tracks; they do not imply that Spotify supplies downloadable audio files.
+- Audio format and quality selection, optional lyrics/LRC, artwork, and embedded metadata where supported.
+- Playlists, favorites, collections, offline access, and cache management.
+- Embedded metadata editing, artwork management, safe file operations, import wizard, and duplicate detection.
+- Windows system tray, background playback, keyboard/Fn media keys, and Windows media controls.
+- Personalization, accessibility feedback, local privacy controls, backups, diagnostics, and installer/update management.
 
-- Maintain a recognizable MusicHub identity across platforms.
-- Adapt interactions and layouts to the strengths of each platform.
-- Support personal music libraries and convenient playback workflows.
-- Make file operations and metadata changes explicit and predictable.
-- Document product decisions and implementation status transparently.
+See the [complete feature specification](docs/FEATURES.md), [Windows UX specification](docs/UX_SPECIFICATION.md), and [download architecture](docs/DOWNLOADS_AND_SOURCES.md).
 
-## Feature Areas
+## Architecture direction
 
-- Music playback
-- Local music library
-- Online music discovery and playback
-- Downloads and offline listening
-- Playlists and favorites
-- Embedded metadata management
-- Background playback and media-key integration
+The Windows application is intended to use a modular Rust architecture with clear boundaries between the desktop shell, application services, domain models, persistence, local library, playback, online discovery, source adapters, downloads, metadata, lyrics, file operations, and Windows integrations.
 
-Feature availability may differ between Android and Windows. See [Feature Matrix](docs/FEATURES.md).
+The Music Download Engine must remain independently testable and extractable for MusicHub. Video downloading is explicitly outside MusicHub's product scope: a separately reusable Video Download Engine may be developed for a different application. See [Architecture](docs/ARCHITECTURE.md).
+
+## Design principles
+
+- Native-feeling Windows desktop experience with a consistent MusicHub identity.
+- English-only initial interface; prepare localization resources for later languages and Arabic right-to-left layout.
+- Dark and light themes, configurable accent color, artwork-led presentation, and restrained motion.
+- Local-first library, playback, playlists, favorites, and downloads.
+- Modular online providers with visible availability and failure behavior.
+- Explicit user consent for destructive or externally consequential operations.
+- No fabricated metadata, quality labels, or unsupported capabilities.
+- No telemetry by default; transparent local data and privacy controls.
+- Document planned, implemented, tested, and unavailable features separately.
 
 ## Documentation
 
-- [Android Version](docs/ANDROID_VERSION.md)
-- [Windows Version](docs/WINDOWS_VERSION.md)
-- [Feature Matrix](docs/FEATURES.md)
-- [Architecture Direction](docs/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
+| Document | Purpose |
+|---|---|
+| [Android version](docs/ANDROID_VERSION.md) | Existing Android edition and documentation boundaries |
+| [Windows version](docs/WINDOWS_VERSION.md) | Windows product requirements and scope |
+| [Feature matrix](docs/FEATURES.md) | Full planned feature inventory and status |
+| [Architecture](docs/ARCHITECTURE.md) | Rust modules, boundaries, data flow, and extraction strategy |
+| [UX specification](docs/UX_SPECIFICATION.md) | Navigation, screens, interactions, and visual behavior |
+| [Downloads and sources](docs/DOWNLOADS_AND_SOURCES.md) | Multi-source discovery, download workflow, and engine boundaries |
+| [Roadmap](docs/ROADMAP.md) | Phased implementation plan and acceptance gates |
 
-## Development Status
+## Development status
 
-| Edition | Technology | Target OS | Status |
-|---|---|---|---|
-| Android | Java and Kotlin | Android 13 and earlier | Existing edition |
-| Windows | Rust | Windows 10 and 11 | Planning and UX/product design; implementation not started |
+The Windows edition is in the planning and UX/product-definition phase. No Windows implementation should be described as complete until it exists, builds, and passes the relevant tests. The Android edition exists; its exact feature inventory and compatibility matrix require verification against the current Android source and builds.
 
 ## License
 
-MusicHub is licensed under the [MIT License](LICENSE).
-
-## Repository
-
-**Owner:** [Deep-Black-Stone](https://github.com/Deep-Black-Stone)  
-**Project:** [MusicHub](https://github.com/Deep-Black-Stone/MusicHub)
+This repository currently contains the [MIT License](LICENSE). The license file is preserved as the repository's existing project license. Third-party services, libraries, codecs, artwork, and media content may have separate terms and rights.
 
 ---
+
+**Repository:** [Deep-Black-Stone/MusicHub](https://github.com/Deep-Black-Stone/MusicHub)
 
 *MusicHub — Your music, organized across platforms.*
