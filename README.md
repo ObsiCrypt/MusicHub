@@ -1,5 +1,7 @@
 # MusicHub
 
+**Product identity:** ObsiCrypt · **GitHub:** [@ObsiCrypt](https://github.com/ObsiCrypt)
+
 **A cross-platform music application for Android and Windows.**
 
 MusicHub consists of an existing Android edition and a planned native Windows desktop edition.
@@ -60,6 +62,8 @@ The repository's existing [MIT License](LICENSE) remains in place. Third-party l
 
 ---
 
-**Repository:** [Deep-Black-Stone/MusicHub](https://github.com/Deep-Black-Stone/MusicHub)
+**Repository:** [ObsiCrypt/MusicHub](https://github.com/ObsiCrypt/MusicHub)
+
+**Project ecosystem:** [ObsiCrypt GitHub Profile](https://github.com/ObsiCrypt) · [DBSARE](https://github.com/ObsiCrypt/DBSARE) · [NetScope](https://github.com/ObsiCrypt/NetScope)
 
 *MusicHub — Your music, organized across platforms.*
