@@ -1,4 +1,4 @@
-# MusicHub Windows — Roadmap
+# ObsiCryptMusics Windows — Roadmap
 
 This roadmap is dependency-oriented and does not promise release dates. Windows implementation has not started. A task is complete only after implementation and verification.
 
