@@ -1,9 +1,9 @@
-# MusicHub Windows — Proposed Project Tree
+# ObsiCryptMusics Windows — Proposed Project Tree
 
 This is the proposed source and resource layout for the native Rust Windows edition. It is an architectural target, not a claim that these files already exist. Adjust exact crate boundaries after technical evaluation while preserving the separation of responsibilities.
 
 ```text
-MusicHub/
+ObsiCryptMusics/
 ├── Cargo.toml
 ├── Cargo.lock
 ├── rust-toolchain.toml
@@ -26,13 +26,13 @@ MusicHub/
 │   │   └── en/
 │   └── help/
 ├── crates/
-│   ├── musichub-app/
+│   ├── obsicryptmusics-app/
 │   │   └── src/
 │   │       ├── main.rs
 │   │       ├── bootstrap.rs
 │   │       ├── lifecycle.rs
 │   │       └── state.rs
-│   ├── musichub-ui/
+│   ├── obsicryptmusics-ui/
 │   │   └── src/
 │   │       ├── app.rs
 │   │       ├── navigation/
@@ -48,51 +48,51 @@ MusicHub/
 │   │       ├── menus/
 │   │       ├── view_models/
 │   │       └── theme/
-│   ├── musichub-domain/
+│   ├── obsicryptmusics-domain/
 │   │   └── src/
 │   │       ├── entities/
 │   │       ├── value_objects/
 │   │       ├── events/
 │   │       ├── errors.rs
 │   │       └── policies/
-│   ├── musichub-application/
+│   ├── obsicryptmusics-application/
 │   │   └── src/
 │   │       ├── use_cases/
 │   │       ├── commands/
 │   │       ├── queries/
 │   │       ├── services/
 │   │       └── ports/
-│   ├── musichub-storage/
+│   ├── obsicryptmusics-storage/
 │   │   └── src/
 │   │       ├── database/
 │   │       ├── migrations/
 │   │       ├── repositories/
 │   │       └── settings/
-│   ├── musichub-library/
+│   ├── obsicryptmusics-library/
 │   │   └── src/
 │   │       ├── scanner/
 │   │       ├── indexer/
 │   │       ├── monitor/
 │   │       ├── duplicates/
 │   │       └── import/
-│   ├── musichub-audio/
+│   ├── obsicryptmusics-audio/
 │   │   └── src/
 │   │       ├── playback/
 │   │       ├── queue/
 │   │       ├── decoding/
 │   │       └── output/
-│   ├── musichub-discovery/
+│   ├── obsicryptmusics-discovery/
 │   │   └── src/
 │   │       ├── search/
 │   │       ├── catalog/
 │   │       ├── matching/
 │   │       └── ranking/
-│   ├── musichub-sources/
+│   ├── obsicryptmusics-sources/
 │   │   └── src/
 │   │       ├── traits.rs
 │   │       ├── registry.rs
 │   │       └── adapters/
-│   ├── musichub-downloads/
+│   ├── obsicryptmusics-downloads/
 │   │   └── src/
 │   │       ├── manager/
 │   │       ├── queue/
@@ -100,30 +100,30 @@ MusicHub/
 │   │       ├── validation/
 │   │       ├── naming/
 │   │       └── import_handoff/
-│   ├── musichub-metadata/
+│   ├── obsicryptmusics-metadata/
 │   │   └── src/
 │   │       ├── readers/
 │   │       ├── writers/
 │   │       ├── artwork/
 │   │       ├── proposals/
 │   │       └── rename_templates/
-│   ├── musichub-lyrics/
+│   ├── obsicryptmusics-lyrics/
 │   │   └── src/
 │   │       ├── lrc/
 │   │       ├── sources/
 │   │       ├── synchronization/
 │   │       └── library/
-│   ├── musichub-playlists/
+│   ├── obsicryptmusics-playlists/
 │   │   └── src/
 │   │       ├── playlists/
 │   │       ├── favorites/
 │   │       └── collections/
-│   ├── musichub-cache/
+│   ├── obsicryptmusics-cache/
 │   │   └── src/
 │   │       ├── policy.rs
 │   │       ├── eviction.rs
 │   │       └── storage.rs
-│   ├── musichub-windows/
+│   ├── obsicryptmusics-windows/
 │   │   └── src/
 │   │       ├── tray/
 │   │       ├── media_controls/
@@ -132,12 +132,12 @@ MusicHub/
 │   │       ├── file_associations/
 │   │       ├── startup/
 │   │       └── recycle_bin/
-│   ├── musichub-backup/
+│   ├── obsicryptmusics-backup/
 │   │   └── src/
 │   │       ├── export/
 │   │       ├── restore/
 │   │       └── scheduler/
-│   └── musichub-observability/
+│   └── obsicryptmusics-observability/
 │       └── src/
 │           ├── logging/
 │           ├── diagnostics/
@@ -163,12 +163,12 @@ MusicHub/
 
 ## Boundary notes
 
-- `musichub-app` is the composition root; it wires dependencies and owns application lifecycle.
-- `musichub-ui` calls application use cases and renders state; it must not directly manipulate persistence or files.
-- `musichub-domain` remains independent of UI frameworks and provider-specific models.
-- `musichub-sources` isolates provider adapters and normalizes capabilities/results.
-- `musichub-downloads` owns music download orchestration and must not depend on UI pages.
-- `musichub-library` owns local scanning/indexing/import; `musichub-metadata` owns tag and artwork operations.
-- `musichub-windows` contains operating-system integration only.
+- `obsicryptmusics-app` is the composition root; it wires dependencies and owns application lifecycle.
+- `obsicryptmusics-ui` calls application use cases and renders state; it must not directly manipulate persistence or files.
+- `obsicryptmusics-domain` remains independent of UI frameworks and provider-specific models.
+- `obsicryptmusics-sources` isolates provider adapters and normalizes capabilities/results.
+- `obsicryptmusics-downloads` owns music download orchestration and must not depend on UI pages.
+- `obsicryptmusics-library` owns local scanning/indexing/import; `obsicryptmusics-metadata` owns tag and artwork operations.
+- `obsicryptmusics-windows` contains operating-system integration only.
 - The workspace may initially combine small crates if that reduces complexity, but public module contracts and dependency direction must remain clear.
 - Exact library choices and crate splits are finalized after compatibility, maintenance, and performance evaluation.
