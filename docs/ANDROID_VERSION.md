@@ -1,8 +1,8 @@
-# MusicHub for Android
+# ObsiCryptMusics for Android
 
 ## Overview
 
-The Android edition is the existing mobile version of MusicHub.
+The Android edition is the existing mobile version of ObsiCryptMusics.
 
 ## Technology and Compatibility
 
@@ -13,7 +13,7 @@ The Android edition is the existing mobile version of MusicHub.
 
 The Android edition provides the mobile product reference for:
 
-- MusicHub identity and user experience.
+- ObsiCryptMusics identity and user experience.
 - Mobile-first navigation and interaction patterns.
 - Music playback and library workflows.
 
@@ -25,4 +25,4 @@ The stated compatibility target does not by itself establish that every Android 
 
 ## Related Edition
 
-See [MusicHub for Windows](WINDOWS_VERSION.md) for the Windows desktop edition.
+See [ObsiCryptMusics for Windows](WINDOWS_VERSION.md) for the Windows desktop edition.
