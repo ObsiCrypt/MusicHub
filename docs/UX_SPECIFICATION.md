@@ -1,4 +1,4 @@
-# MusicHub Windows — UX Specification
+# ObsiCryptMusics Windows — UX Specification
 
 ## 1. Experience principles
 
@@ -122,7 +122,7 @@ Organize settings into clear groups:
 - Tray menu offers core playback and application actions.
 - Explicit Exit stops playback.
 - Start with Windows is optional; user chooses Main Window or System Tray.
-- Supported keyboard/Fn media keys work while MusicHub is in the background.
+- Supported keyboard/Fn media keys work while ObsiCryptMusics is in the background.
 - Windows media controls expose Play/Pause, Previous, Next.
 
 ## 13. Feedback and reliability
