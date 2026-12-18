@@ -1,4 +1,4 @@
-# MusicHub Windows — Feature Specification
+# ObsiCryptMusics Windows — Feature Specification
 
 This document defines the planned Windows edition. It is a product specification, not a claim that the features are already implemented.
 
@@ -32,7 +32,7 @@ This document defines the planned Windows edition. It is a product specification
 - Scan known Windows Music folders and user-added paths.
 - Music-centric views: Artists, Albums, Genres, and Tracks.
 - Separate physical folder browser; do not force folder hierarchy into the music collection model.
-- Background monitoring while MusicHub is running and manual rescan.
+- Background monitoring while ObsiCryptMusics is running and manual rescan.
 - Detect added, moved, and deleted files and update the index without deleting originals.
 - Configurable scan scope and excluded paths.
 - Metadata-based duplicate detection.
@@ -96,10 +96,10 @@ This document defines the planned Windows edition. It is a product specification
 - Pause, resume, cancel, remove, manual retry, reorder, and history.
 - Show progress, speed, transferred size, total size when known, and ETA when meaningful.
 - Resume after restart only where the source/transfer protocol supports it.
-- Automatically import successful downloads into the MusicHub Downloads library.
+- Automatically import successful downloads into the ObsiCryptMusics Downloads library.
 - Filename collision policy: Ask Every Time, with Replace, Rename, and Skip.
 - Keep failed tasks visible with actionable error information.
-- Default destination: a MusicHub folder under the user's Downloads directory; configurable.
+- Default destination: a ObsiCryptMusics folder under the user's Downloads directory; configurable.
 - Cache is separate from original music and downloaded files.
 - Use only sources and content that are accessible and permitted; do not bypass DRM, authentication, paywalls, or access controls.
 
@@ -175,7 +175,7 @@ This document defines the planned Windows edition. It is a product specification
 - Keyboard shortcuts and supported hardware Fn media keys work while the app is in the background.
 - Windows media controls: Play/Pause, Previous, Next.
 - Optional file associations.
-- Explorer integration: Open with MusicHub, Add to Library, and Play.
+- Explorer integration: Open with ObsiCryptMusics, Add to Library, and Play.
 - Contextual drag-and-drop throughout the application.
 - Dropped tracks in player/queue areas must not trigger unintended file operations.
 - Multiple opened/dropped files offer Play Now, Add to Queue, or Import.
@@ -184,7 +184,7 @@ This document defines the planned Windows edition. It is a product specification
 
 ## 14. Backup, privacy, and diagnostics
 
-- Backup/export packages include MusicHub data and settings; original music files are excluded by default.
+- Backup/export packages include ObsiCryptMusics data and settings; original music files are excluded by default.
 - Daily, weekly, or monthly backup schedule.
 - Configurable retention and storage location.
 - No encryption requirement in the initial backup scope.
