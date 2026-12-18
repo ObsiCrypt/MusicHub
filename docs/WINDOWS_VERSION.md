@@ -1,4 +1,4 @@
-# MusicHub for Windows
+# ObsiCryptMusics for Windows
 
 **Status:** Product definition and architecture planning. Windows implementation has not started.
 
@@ -81,7 +81,7 @@
 - Optional LRC and lyrics; artwork/metadata proposals require approval before embedding.
 - Automatically import successful downloads into the Downloads library.
 - Filename collisions: Ask Every Time — Replace, Rename, or Skip.
-- Default destination is a MusicHub folder under Downloads; configurable.
+- Default destination is a ObsiCryptMusics folder under Downloads; configurable.
 - Core local functionality must not require a paid developer account or API key.
 
 ## Metadata, lyrics, playlists, and search
