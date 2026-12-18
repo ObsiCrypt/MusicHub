@@ -1,8 +1,8 @@
-# MusicHub Windows — Architecture
+# ObsiCryptMusics Windows — Architecture
 
 ## 1. Scope and platform
 
-This architecture describes only the planned Windows edition of MusicHub.
+This architecture describes only the planned Windows edition of ObsiCryptMusics.
 
 - Primary language: Rust.
 - Target: Windows 10 and Windows 11.
@@ -10,7 +10,7 @@ This architecture describes only the planned Windows edition of MusicHub.
 - Initial UI language: English; localization-ready resources for future languages and Arabic RTL.
 - Android remains a separate edition implemented in Java and Kotlin for Android 13 and earlier.
 
-The Windows edition is not a wrapper around another application. Its domain, UI, persistence, and operating-system integration are designed as MusicHub components.
+The Windows edition is not a wrapper around another application. Its domain, UI, persistence, and operating-system integration are designed as ObsiCryptMusics components.
 
 ## 2. Architectural goals
 
@@ -60,23 +60,23 @@ The exact crate names may be adjusted during implementation, but boundaries and 
 
 | Crate | Responsibility |
 |---|---|
-| `musichub-app` | Composition root, lifecycle, dependency wiring |
-| `musichub-ui` | Desktop UI and presentation state |
-| `musichub-domain` | Domain entities, rules, value types |
-| `musichub-application` | Use cases and orchestration |
-| `musichub-storage` | Database, migrations, settings, repositories |
-| `musichub-library` | Scanning, indexing, monitoring, duplicate analysis |
-| `musichub-audio` | Playback engine, queue integration, output handling |
-| `musichub-discovery` | Search, catalog normalization, candidate matching |
-| `musichub-sources` | Provider interfaces and individual adapters |
-| `musichub-downloads` | Music download tasks, transfer, resume, validation, import handoff |
-| `musichub-metadata` | Embedded tags, artwork, proposals, safe writing |
-| `musichub-lyrics` | LRC parsing, versions, offsets, synchronization |
-| `musichub-playlists` | Playlists, favorites, collections, ordering |
-| `musichub-cache` | Cache policy, eviction, pinning, storage accounting |
-| `musichub-windows` | Tray, media keys, Windows media controls, Explorer, startup |
-| `musichub-backup` | Export, backup scheduling, restore, retention |
-| `musichub-observability` | Local logs, diagnostics, crash recovery, privacy dashboard |
+| `obsicryptmusics-app` | Composition root, lifecycle, dependency wiring |
+| `obsicryptmusics-ui` | Desktop UI and presentation state |
+| `obsicryptmusics-domain` | Domain entities, rules, value types |
+| `obsicryptmusics-application` | Use cases and orchestration |
+| `obsicryptmusics-storage` | Database, migrations, settings, repositories |
+| `obsicryptmusics-library` | Scanning, indexing, monitoring, duplicate analysis |
+| `obsicryptmusics-audio` | Playback engine, queue integration, output handling |
+| `obsicryptmusics-discovery` | Search, catalog normalization, candidate matching |
+| `obsicryptmusics-sources` | Provider interfaces and individual adapters |
+| `obsicryptmusics-downloads` | Music download tasks, transfer, resume, validation, import handoff |
+| `obsicryptmusics-metadata` | Embedded tags, artwork, proposals, safe writing |
+| `obsicryptmusics-lyrics` | LRC parsing, versions, offsets, synchronization |
+| `obsicryptmusics-playlists` | Playlists, favorites, collections, ordering |
+| `obsicryptmusics-cache` | Cache policy, eviction, pinning, storage accounting |
+| `obsicryptmusics-windows` | Tray, media keys, Windows media controls, Explorer, startup |
+| `obsicryptmusics-backup` | Export, backup scheduling, restore, retention |
+| `obsicryptmusics-observability` | Local logs, diagnostics, crash recovery, privacy dashboard |
 
 Do not split crates merely for appearance. Keep clear module interfaces even if some small modules share a crate initially.
 
@@ -108,7 +108,7 @@ Do not split crates merely for appearance. Keep clear module interfaces even if 
 
 ## 7. Music Download module boundary
 
-The download module must be independently testable and separable from the window layout, navigation, and MusicHub database schema.
+The download module must be independently testable and separable from the window layout, navigation, and ObsiCryptMusics database schema.
 
 Its input contract should include normalized track identity, candidate source capabilities, selected format/quality, destination policy, and optional lyric/artwork/metadata requests. Its output should include a validated media artifact, structured metadata, and task result.
 
